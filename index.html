@@ -6,7 +6,7 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>文章置き場</title>
+  <title>星彩製作所</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap">
   <link rel="icon" type="image/png" href="{{'/favicon.png' | relative_url }}">
   <style>
@@ -143,18 +143,38 @@ header h1 a:visited {
   margin: 3px 8px;
 }
     
+
+.category-nav { max-width: 400px; margin: 18px auto; padding: 12px 15px; background: #f6e5cc; border: 2px solid #626063; border-radius: 5px; text-align: center; box-sizing: border-box; }
+.category-nav a { display: inline-block; margin: 3px 6px; padding: 3px; }
+.post-category { margin-left: 8px; font-size: 11px; }
   </style>
 </head>
 <body>
   <header>
     <h1><a href="{{ '/' | relative_url }}">星彩製作所</a></h1>
-    <p>文章置き場</p>
+    <p>読んで、考えて、試して、作る。</p>
   </header>
+
+  <nav class="category-nav" aria-label="カテゴリー">
+    <a href="{{ '/' | relative_url }}">すべて</a>
+    <a href="{{ '/categories/criticism/' | relative_url }}">評論室</a>
+    <a href="{{ '/categories/lab/' | relative_url }}">実験室</a>
+    <a href="{{ '/categories/works/' | relative_url }}">製作記録</a>
+    <a href="{{ '/categories/uncategorized/' | relative_url }}">未分類</a>
+  </nav>
 
   {% for post in paginator.posts %}
   <article>
     
 <time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time>
+    {% assign category = post.category | default: '未分類' %}
+    {% case category %}
+      {% when '評論室' %}{% assign category_path = '/categories/criticism/' %}
+      {% when '実験室' %}{% assign category_path = '/categories/lab/' %}
+      {% when '製作記録' %}{% assign category_path = '/categories/works/' %}
+      {% else %}{% assign category_path = '/categories/uncategorized/' %}
+    {% endcase %}
+    <a class="post-category" href="{{ category_path | relative_url }}">{{ category | escape }}</a>
     <h2>{{ post.title | escape }}</h2>
     <div class="body">
       {{ post.content }}
@@ -226,7 +246,7 @@ header h1 a:visited {
       if (!keyword) return;
 
       const matches = posts.filter(post =>
-        (post.title + ' ' + post.content)
+        (post.title + ' ' + post.category + ' ' + post.content)
           .toLowerCase().includes(keyword)
       );
 
@@ -249,6 +269,9 @@ matches.forEach(post => {
   link.textContent = post.title;
 
   item.appendChild(link);
+  const meta = document.createElement('small');
+  meta.textContent = ' [' + post.category + ']';
+  item.appendChild(meta);
   results.appendChild(item);
 });
 
