@@ -16,19 +16,61 @@
     a { color: #65282E; } a:visited { color: #8b5e4b; } a:hover { color: #b47765; }
     header h1 a, header h1 a:visited { color: inherit; text-decoration: none; }
 
-.category-nav { max-width: 400px; margin: 18px auto; padding: 12px 15px; background: #f6e5cc; border: 2px solid #626063; border-radius: 5px; text-align: center; box-sizing: border-box; }
-.category-nav a { display: inline-block; margin: 3px 6px; padding: 3px; }
+.category-nav {
+  max-width: 400px;
+  margin: 18px auto;
+  padding: 12px 6px;
+  background: #f6e5cc;
+  border: 2px solid #626063;
+  border-radius: 5px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+}
+.category-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 5px 0;
+  margin: 0;
+  font-size: clamp(10px, 2.9vw, 12px);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.category-nav .category-count {
+  font-size: 10px;
+  color: #626063;
+  text-decoration: none;
+  margin-top: 2px;
+}
 .post-category { margin-left: 8px; font-size: 11px; }
   </style>
 </head>
 <body>
   <header><h1><a href="{{ '/' | relative_url }}">星彩製作所</a></h1><p>{{ page.category_name | escape }}</p></header>
+  {% assign count_criticism = 0 %}
+  {% assign count_lab = 0 %}
+  {% assign count_works = 0 %}
+  {% assign count_uncategorized = 0 %}
+  {% for item in site.posts %}
+    {% assign item_category = item.category | default: '未分類' %}
+    {% case item_category %}
+      {% when '評論室' %}{% assign count_criticism = count_criticism | plus: 1 %}
+      {% when '実験室' %}{% assign count_lab = count_lab | plus: 1 %}
+      {% when '製作記録' %}{% assign count_works = count_works | plus: 1 %}
+      {% else %}{% assign count_uncategorized = count_uncategorized | plus: 1 %}
+    {% endcase %}
+  {% endfor %}
   <nav class="category-nav" aria-label="カテゴリー">
-    <a href="{{ '/' | relative_url }}">すべて</a>
-    <a href="{{ '/categories/criticism/' | relative_url }}">評論室</a>
-    <a href="{{ '/categories/lab/' | relative_url }}">実験室</a>
-    <a href="{{ '/categories/works/' | relative_url }}">製作記録</a>
-    <a href="{{ '/categories/uncategorized/' | relative_url }}">未分類</a>
+    <a href="{{ '/' | relative_url }}">すべて<span class="category-count">{{ site.posts.size }}件</span></a>
+    <a href="{{ '/categories/criticism/' | relative_url }}">評論室<span class="category-count">{{ count_criticism }}件</span></a>
+    <a href="{{ '/categories/lab/' | relative_url }}">実験室<span class="category-count">{{ count_lab }}件</span></a>
+    <a href="{{ '/categories/works/' | relative_url }}">製作記録<span class="category-count">{{ count_works }}件</span></a>
+    <a href="{{ '/categories/uncategorized/' | relative_url }}">未分類<span class="category-count">{{ count_uncategorized }}件</span></a>
   </nav>
 
   {% assign matched_count = 0 %}
