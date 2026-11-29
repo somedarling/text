@@ -1,1 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.category_name | escape }} - 星彩製作所</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap">
+  <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+  <style>
+    body { background: #a4d5bd; color: #626063; font-family: 'Kosugi Maru', sans-serif; font-size: 13px; line-height: 1.8; margin: 0; padding: 30px 15px; }
+    header, article { max-width: 400px; margin: 20px auto; padding: 20px; background: #f6e5cc; border: 3px solid #626063; border-radius: 5px; }
+    header { text-align: center; } h1 { font-size: 18px; } h2 { font-size: 16px; }
+    h1, h2 { line-height: 1.5; margin: .5em 0 .8em; }
+    time { font-size: 11px; } .body { line-height: 1.6; overflow-wrap: anywhere; }
+    .body p { margin: 0 0 1.2em; } .body p:last-child { margin-bottom: 0; }
+    a { color: #65282E; } a:visited { color: #8b5e4b; } a:hover { color: #b47765; }
+    header h1 a, header h1 a:visited { color: inherit; text-decoration: none; }
 
+.category-nav { max-width: 400px; margin: 18px auto; padding: 12px 15px; background: #f6e5cc; border: 2px solid #626063; border-radius: 5px; text-align: center; box-sizing: border-box; }
+.category-nav a { display: inline-block; margin: 3px 6px; padding: 3px; }
+.post-category { margin-left: 8px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header><h1><a href="{{ '/' | relative_url }}">星彩製作所</a></h1><p>{{ page.category_name | escape }}</p></header>
+  <nav class="category-nav" aria-label="カテゴリー">
+    <a href="{{ '/' | relative_url }}">すべて</a>
+    <a href="{{ '/categories/criticism/' | relative_url }}">評論室</a>
+    <a href="{{ '/categories/lab/' | relative_url }}">実験室</a>
+    <a href="{{ '/categories/works/' | relative_url }}">製作記録</a>
+    <a href="{{ '/categories/uncategorized/' | relative_url }}">未分類</a>
+  </nav>
+
+  {% assign matched_count = 0 %}
+  {% for post in site.posts %}
+    {% assign post_category = post.category | default: '未分類' %}
+    {% if post_category == page.category_name %}
+      {% assign matched_count = matched_count | plus: 1 %}
+      <article>
+        <time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time>
+        <h2>{{ post.title | escape }}</h2>
+        <div class="body">{{ post.content }}</div>
+      </article>
+    {% endif %}
+  {% endfor %}
+  {% if matched_count == 0 %}
+    <article><p>このカテゴリーには、まだ記事がありません。</p></article>
+  {% endif %}
+  <p style="text-align:center"><a href="{{ '/' | relative_url }}">トップページへ戻る</a></p>
+</body>
+</html>
