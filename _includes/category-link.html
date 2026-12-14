@@ -1,0 +1,5 @@
+{% capture post_room %}{% include article-room.html post=include.post %}{% endcapture %}
+{% assign linked_room = site.data.rooms | where: 'name', post_room | first %}
+{% if linked_room %}
+  <a class="post-category" href="{{ linked_room.path | relative_url }}">{{ linked_room.name | escape }}</a>
+{% endif %}

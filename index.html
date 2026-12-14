@@ -184,39 +184,13 @@ header h1 a:visited {
     <p>文章置き場</p>
   </header>
 
-  {% assign count_criticism = 0 %}
-  {% assign count_lab = 0 %}
-  {% assign count_works = 0 %}
-  {% assign count_uncategorized = 0 %}
-  {% for item in site.posts %}
-    {% capture item_category %}{% include article-room.html post=item %}{% endcapture %}
-    {% case item_category %}
-      {% when '評論室' %}{% assign count_criticism = count_criticism | plus: 1 %}
-      {% when '実験室' %}{% assign count_lab = count_lab | plus: 1 %}
-      {% when '製作記録' %}{% assign count_works = count_works | plus: 1 %}
-      {% else %}{% assign count_uncategorized = count_uncategorized | plus: 1 %}
-    {% endcase %}
-  {% endfor %}
-  <nav class="category-nav" aria-label="カテゴリー">
-    <a href="{{ '/' | relative_url }}">すべて<span class="category-count">{{ site.posts.size }}件</span></a>
-    <a href="{{ '/categories/criticism/' | relative_url }}">評論室<span class="category-count">{{ count_criticism }}件</span></a>
-    <a href="{{ '/categories/lab/' | relative_url }}">実験室<span class="category-count">{{ count_lab }}件</span></a>
-    <a href="{{ '/categories/works/' | relative_url }}">製作記録<span class="category-count">{{ count_works }}件</span></a>
-    <a href="{{ '/categories/uncategorized/' | relative_url }}">未分類<span class="category-count">{{ count_uncategorized }}件</span></a>
-  </nav>
+  {% include category-nav.html %}
 
   {% for post in paginator.posts %}
   <article>
     
 <time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time>
-    {% capture category %}{% include article-room.html post=post %}{% endcapture %}
-    {% case category %}
-      {% when '評論室' %}{% assign category_path = '/categories/criticism/' %}
-      {% when '実験室' %}{% assign category_path = '/categories/lab/' %}
-      {% when '製作記録' %}{% assign category_path = '/categories/works/' %}
-      {% else %}{% assign category_path = '/categories/uncategorized/' %}
-    {% endcase %}
-    <a class="post-category" href="{{ category_path | relative_url }}">{{ category | escape }}</a>
+    {% include category-link.html post=post %}
     <h2>{{ post.title | escape }}</h2>
     <div class="body">
       {{ post.content }}
@@ -311,9 +285,11 @@ matches.forEach(post => {
   link.textContent = post.title;
 
   item.appendChild(link);
-  const meta = document.createElement('small');
-  meta.textContent = ' [' + post.category + ']';
-  item.appendChild(meta);
+  if (post.category) {
+    const meta = document.createElement('small');
+    meta.textContent = ' [' + post.category + ']';
+    item.appendChild(meta);
+  }
   results.appendChild(item);
 });
 

@@ -21,7 +21,7 @@ content:
         label: カテゴリー
         type: select
         options:
-          values: [評論室, 実験室, 製作記録, 未分類]
+          values: [思索室, 工房, 書斎]
       - name: body
         label: 本文
         type: rich-text

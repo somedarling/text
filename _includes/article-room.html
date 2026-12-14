@@ -1,5 +1,6 @@
-{%- assign room = include.post.room | default: include.post.category -%}
-{%- case room -%}
-  {%- when '評論室', '実験室', '製作記録' -%}{{- room -}}
-  {%- else -%}未分類
+{%- assign article_room = include.post.room | default: include.post.category -%}
+{%- case article_room -%}
+  {%- when '思索室', '評論室' -%}思索室
+  {%- when '工房', '実験室', '製作記録' -%}工房
+  {%- when '書斎' -%}書斎
 {%- endcase -%}

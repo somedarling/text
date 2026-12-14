@@ -1,0 +1,6 @@
+- name: 思索室
+  path: /categories/criticism/
+- name: 工房
+  path: /categories/works/
+- name: 書斎
+  path: /categories/study/

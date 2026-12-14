@@ -1,0 +1,11 @@
+<nav class="category-nav" aria-label="カテゴリー">
+  <a href="{{ '/' | relative_url }}">すべて<span class="category-count">{{ site.posts.size }}件</span></a>
+  {% for room in site.data.rooms %}
+    {% assign room_count = 0 %}
+    {% for item in site.posts %}
+      {% capture item_room %}{% include article-room.html post=item %}{% endcapture %}
+      {% if item_room == room.name %}{% assign room_count = room_count | plus: 1 %}{% endif %}
+    {% endfor %}
+    <a href="{{ room.path | relative_url }}">{{ room.name | escape }}<span class="category-count">{{ room_count }}件</span></a>
+  {% endfor %}
+</nav>
