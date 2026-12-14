@@ -17,6 +17,11 @@ content:
         type: date
         options:
           time: true
+      - name: room
+        label: カテゴリー
+        type: select
+        options:
+          values: [評論室, 実験室, 製作記録, 未分類]
       - name: body
         label: 本文
         type: rich-text

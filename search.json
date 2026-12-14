@@ -6,7 +6,7 @@ layout: null
   {
     "title": {{ post.title | jsonify }},
     "date": {{ post.date | date: "%Y.%m.%d" | jsonify }},
-    "category": {{ post.category | default: "未分類" | jsonify }},
+    {% capture category %}{% include article-room.html post=post %}{% endcapture %}"category": {{ category | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},
     "content": {{ post.content | markdownify | strip_html | jsonify }}
   }{% unless forloop.last %},{% endunless %}

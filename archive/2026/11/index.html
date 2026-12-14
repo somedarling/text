@@ -93,7 +93,7 @@ layout: null
   {% assign count_works = 0 %}
   {% assign count_uncategorized = 0 %}
   {% for item in site.posts %}
-    {% assign item_category = item.category | default: '未分類' %}
+    {% capture item_category %}{% include article-room.html post=item %}{% endcapture %}
     {% case item_category %}
       {% when '評論室' %}{% assign count_criticism = count_criticism | plus: 1 %}
       {% when '実験室' %}{% assign count_lab = count_lab | plus: 1 %}
@@ -114,7 +114,7 @@ layout: null
     {% if month == "2026-11" %}
       <article>
         <time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time>
-        {% assign category = post.category | default: '未分類' %}
+        {% capture category %}{% include article-room.html post=post %}{% endcapture %}
         {% case category %}
           {% when '評論室' %}{% assign category_path = '/categories/criticism/' %}
           {% when '実験室' %}{% assign category_path = '/categories/lab/' %}
