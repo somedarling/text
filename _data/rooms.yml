@@ -4,3 +4,5 @@
   path: /categories/works/
 - name: 書斎
   path: /categories/study/
+- name: 未分類
+  path: /categories/uncategorized/
