@@ -91,11 +91,14 @@ permalink: /archive/2026/11/
 
   {% include category-nav.html %}
 
-  {% for post in site.posts %}
+  {% assign pinned_posts = site.posts | where_exp: 'entry', 'entry.pinned == true' %}
+  {% assign recent_posts = site.posts | where_exp: 'entry', 'entry.pinned != true' %}
+  {% assign ordered_posts = pinned_posts | concat: recent_posts %}
+  {% for post in ordered_posts %}
     {% assign month = post.date | date: "%Y-%m" %}
     {% if month == "2026-11" %}
       <article>
-        <time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time>
+        <time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time> {% include post-pin.html post=post %}
         {% include category-link.html post=post %}
         <h2>{{ post.title | escape }}</h2>
         <div class="body">

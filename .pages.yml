@@ -22,6 +22,10 @@ content:
         type: select
         options:
           values: [思索室, 工房, 書斎]
+      - name: pinned
+        label: トップに固定する
+        type: boolean
+        default: false
       - name: body
         label: 本文
         type: rich-text

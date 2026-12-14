@@ -186,10 +186,15 @@ header h1 a:visited {
 
   {% include category-nav.html %}
 
-  {% for post in paginator.posts %}
+  {% assign pinned_posts = site.posts | where_exp: 'entry', 'entry.pinned == true' %}
+  {% assign recent_posts = site.posts | where_exp: 'entry', 'entry.pinned != true' %}
+  {% assign ordered_posts = pinned_posts | concat: recent_posts %}
+  {% assign page_offset = paginator.page | minus: 1 | times: site.paginate %}
+  {% assign page_posts = ordered_posts | slice: page_offset, site.paginate %}
+  {% for post in page_posts %}
   <article>
     
-<time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time>
+<time>{{ post.date | date: "%Y.%m.%d %H:%M" }}</time> {% include post-pin.html post=post %}
     {% include category-link.html post=post %}
     <h2>{{ post.title | escape }}</h2>
     <div class="body">
